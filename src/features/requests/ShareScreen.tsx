@@ -10,6 +10,7 @@ import { describeStorageError } from '../../ui/errors.ts'
 import { flash } from '../../ui/flash.tsx'
 import { formatNumber, formatTime, supplySummary } from '../../ui/format.ts'
 import { Notice } from '../../ui/Notice.tsx'
+import { useModal } from '../../ui/useModal.ts'
 
 const QR = { level: 'M', marginSize: 4, bgColor: '#FFFFFF', fgColor: '#000000' } as const
 
@@ -125,12 +126,7 @@ interface FullScreenProps {
 }
 
 function FullScreen({ text, label, title, onClose }: FullScreenProps) {
-  const ref = useRef<HTMLDialogElement>(null)
-  useEffect(() => {
-    const dialog = ref.current
-    dialog?.showModal()
-    return () => dialog?.close()
-  }, [])
+  const ref = useModal()
   return (
     <dialog
       ref={ref}

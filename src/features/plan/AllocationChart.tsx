@@ -42,6 +42,7 @@ export function AllocationChart({ shelters, resource, plan }: Props) {
   }
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const max = Math.max(...rows.map((r) => r.demand))
   const sentences = rows.map(
     (r) => `${r.name}: ${formatNumber(r.allocated)} of ${formatNumber(r.demand)} ${unit}, ${formatNumber(r.unmet)} unmet.`,
   )
@@ -96,13 +97,13 @@ export function AllocationChart({ shelters, resource, plan }: Props) {
             </defs>
             <XAxis
               type="number"
-              domain={[0, 'dataMax']}
+              domain={[0, max]}
+              ticks={axisTicks(max)}
+              interval={0}
               height={AXIS}
-              tickCount={4}
-              allowDecimals={false}
               tickLine={false}
               axisLine={{ stroke: '#DCE4DE' }}
-              tick={<AxisTick />}
+              tick={<AxisTick max={max} />}
             />
             <YAxis type="category" dataKey="key" hide />
             <Tooltip cursor={{ fill: '#162621', fillOpacity: 0.04 }} content={<ChartTooltip unit={unit} />} />
@@ -158,13 +159,19 @@ interface TickProps {
   x?: number
   y?: number
   payload?: { value: number }
-  index?: number
-  visibleTicksCount?: number
+  max: number
+}
+
+/** Round steps from zero, three to five of them, never past the longest bar. */
+function axisTicks(max: number): number[] {
+  const magnitude = 10 ** Math.floor(Math.log10(max))
+  const step = [0.1, 0.2, 0.25, 0.5, 1, 2].map((m) => m * magnitude).find((s) => max / s <= 5 && s >= 1) ?? 1
+  return Array.from({ length: Math.floor(max / step) + 1 }, (_, i) => i * step)
 }
 
 /** Outer labels turn inward so neither end of the axis is cut off. */
-function AxisTick({ x = 0, y = 0, payload, index = 0, visibleTicksCount = 0 }: TickProps) {
-  const anchor = index === 0 ? 'start' : index === visibleTicksCount - 1 ? 'end' : 'middle'
+function AxisTick({ x = 0, y = 0, payload, max }: TickProps) {
+  const anchor = payload?.value === 0 ? 'start' : (payload?.value ?? 0) > max * 0.95 ? 'end' : 'middle'
   return (
     <text x={x} y={y + 12} textAnchor={anchor} fontSize={13} fill="#52645E">
       {formatNumber(payload?.value ?? 0)}

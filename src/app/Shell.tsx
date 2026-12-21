@@ -3,7 +3,7 @@ import { useState, type ReactNode } from 'react'
 import { Button } from '../ui/Button.tsx'
 import { FlashRegion } from '../ui/flash.tsx'
 import { Mark } from '../ui/Mark.tsx'
-import type { Route } from './router.ts'
+import { reopenIfCurrent, type Route } from './router.ts'
 import { applyUpdate, useOnlineHint, useServiceWorker } from './serviceWorker.ts'
 
 const NAV = [
@@ -95,6 +95,7 @@ function NavLink({ item, active, className = '' }: { item: (typeof NAV)[number];
   return (
     <a
       href={`#${item.to}`}
+      onClick={() => reopenIfCurrent(item.to)}
       aria-current={active ? 'page' : undefined}
       className={`flex min-h-15 flex-col items-center justify-center gap-0.5 text-sm font-medium text-muted hover:text-ink aria-[current=page]:font-semibold aria-[current=page]:text-action desk:aria-[current=page]:bg-action-wash ${className}`}
     >

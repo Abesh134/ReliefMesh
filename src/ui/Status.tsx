@@ -25,7 +25,7 @@ const states = {
 export function StatusLabel({ state }: { state: RecordState }) {
   const { icon: Icon, label, ink } = states[state]
   return (
-    <span className={`inline-flex items-center gap-1.5 text-sm font-medium ${ink}`}>
+    <span className={`inline-flex items-center gap-1.5 align-middle text-sm font-medium ${ink}`}>
       <Icon size={16} aria-hidden className="shrink-0" />
       {label}
     </span>
@@ -45,7 +45,7 @@ export function UrgencyLabel({ urgency }: { urgency: Urgency }) {
   const Icon = URGENCY_ICONS[urgency]
   return (
     <span
-      className={`inline-flex items-center gap-1.5 text-sm font-medium ${urgency === 'critical' ? 'text-alert' : 'text-ink'}`}
+      className={`inline-flex items-center gap-1.5 align-middle text-sm font-medium whitespace-nowrap ${urgency === 'critical' ? 'text-alert' : 'text-ink'}`}
     >
       <Icon size={16} aria-hidden className="shrink-0" />
       {URGENCY_LABELS[urgency]}

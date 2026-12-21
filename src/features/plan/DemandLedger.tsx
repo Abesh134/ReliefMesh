@@ -29,8 +29,9 @@ export function DemandLedger({ plan }: { plan: Plan }) {
                   People
                 </th>
                 {RESOURCES.map(({ key, label }) => (
-                  <th key={key} scope="col" className="px-3 text-right font-medium">
-                    {label}
+                  <th key={key} scope="col" className="px-3 text-right font-medium whitespace-nowrap">
+                    <span className="desk:hidden">{label.split(' ')[key === 'shelterKits' ? 1 : 0]?.replace(/^k/, 'K')}</span>
+                    <span className="hidden desk:inline">{label}</span>
                   </th>
                 ))}
                 <th scope="col" className="px-3 font-medium">
@@ -46,15 +47,15 @@ export function DemandLedger({ plan }: { plan: Plan }) {
             </thead>
             <tbody>
               {plan.active.map((e) => (
-                <tr key={e.request.id} className="border-b border-rule align-baseline">
-                  <th scope="row" className="py-1 pr-3 text-left font-semibold">
+                <tr key={e.request.id} className="border-b border-rule align-middle">
+                  <th scope="row" className="min-w-32 py-1 pr-3 text-left font-semibold">
                     <a
                       href={`#/request/${e.request.id}`}
                       className="inline-flex min-h-11 items-center underline decoration-rule underline-offset-4 hover:decoration-ink"
                     >
                       <span>
                         {e.request.locationName}
-                        <span className="ml-2 text-sm font-normal text-muted">{e.local.label}</span>
+                        <span className="ml-2 text-sm font-normal whitespace-nowrap text-muted">{e.local.label}</span>
                       </span>
                     </a>
                   </th>
@@ -84,7 +85,7 @@ export function DemandLedger({ plan }: { plan: Plan }) {
                 <a href={`#/request/${e.request.id}`} className="flex min-h-11 items-center justify-between gap-3">
                   <span className="font-semibold">
                     {e.request.locationName}
-                    <span className="ml-2 text-sm font-normal text-muted">{e.local.label}</span>
+                    <span className="ml-2 text-sm font-normal whitespace-nowrap text-muted">{e.local.label}</span>
                   </span>
                   <StatusLabel state={plan.stateOf(e)} />
                 </a>

@@ -45,6 +45,17 @@ window.addEventListener('hashchange', () => {
   listeners.forEach((l) => l())
 })
 
+/** Tapping the tab you are already on starts that screen again, as phone apps do. */
+export function reopenIfCurrent(to: string) {
+  if (to !== path || guard) return
+  route = { ...route }
+  window.scrollTo(0, 0)
+  visit += 1
+  listeners.forEach((l) => l())
+}
+let visit = 0
+export const visitNumber = () => visit
+
 export function useRoute(): Route {
   return useSyncExternalStore(
     (l) => {

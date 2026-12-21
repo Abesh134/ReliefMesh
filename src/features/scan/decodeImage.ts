@@ -1,4 +1,5 @@
 import { Html5Qrcode, Html5QrcodeSupportedFormats } from 'html5-qrcode'
+import { readCode } from './secondReader.ts'
 
 const MAX_FILE_BYTES = 25 * 1024 * 1024
 
@@ -34,8 +35,10 @@ export async function decodeImage(file: File): Promise<ImageResult> {
       try {
         return { text: await decoder.scanFile(scaled, false) }
       } catch {
-        // No code found at this size.
+        // Not found by the first reader at this size.
       }
+      const text = readCode(image, 0, 0, image.width, image.height, size)
+      if (text) return { text }
     }
     return { problem: 'no-code' }
   } finally {

@@ -1,4 +1,5 @@
 import { Html5Qrcode, Html5QrcodeSupportedFormats } from 'html5-qrcode'
+import { watchVideo } from './secondReader.ts'
 
 export type CameraProblem = 'denied' | 'missing' | 'insecure' | 'failed'
 
@@ -27,12 +28,22 @@ export function openCamera(host: HTMLElement, onText: (text: string) => void, on
     verbose: false,
   })
 
+  // Either reader can report the same code several times before the camera stops.
+  const found = (text: string) => {
+    if (closed) return
+    close()
+    onText(text)
+  }
+  const stopWatching = watchVideo(() => element.querySelector('video'), found)
+
   const release = async () => {
-    const stream = element.querySelector('video')?.srcObject
+    const video = element.querySelector('video')
+    const stream = video?.srcObject
     try {
+      await video?.play().catch(() => undefined)
       if (scanner.isScanning) await scanner.stop()
     } catch {
-      // Already stopping. The tracks are ended below either way.
+      // Not playing or already stopping. The tracks are ended below either way.
     }
     if (stream instanceof MediaStream) stream.getTracks().forEach((t) => t.stop())
     element.remove()
@@ -42,19 +53,15 @@ export function openCamera(host: HTMLElement, onText: (text: string) => void, on
     .start(
       { facingMode: 'environment' },
       {
-        fps: 10,
+        fps: 5,
         qrbox: (w, h) => {
-          const side = Math.floor(Math.min(w, h) * 0.85)
+          // The library refuses anything under 50px.
+          const side = Math.max(50, Math.floor(Math.min(w, h) * 0.85))
           return { width: side, height: side }
         },
         videoConstraints: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } },
       },
-      // The decoder can report the same code several times before it stops.
-      (text) => {
-        if (closed) return
-        close()
-        onText(text)
-      },
+      found,
       undefined,
     )
     .catch((error: unknown) => {
@@ -66,6 +73,11 @@ export function openCamera(host: HTMLElement, onText: (text: string) => void, on
   function close() {
     if (closed) return
     closed = true
+    stopWatching()
+    // React is about to remove the host. A video that leaves the page while starting makes the
+    // library's play() reject, so it waits out of sight in the body until it can be stopped.
+    element.style.cssText = 'position:fixed;top:0;left:-200vw;width:320px;opacity:0;pointer-events:none'
+    document.body.append(element)
     // Permission may still be pending. Wait for start to settle so its stream can be ended.
     void Promise.resolve(started).then(release)
   }

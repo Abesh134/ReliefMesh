@@ -42,7 +42,7 @@ export function ReviewQueue({ plan }: { plan: Plan }) {
       <div className="flex min-h-11 flex-wrap items-center justify-between gap-x-4 border-b-2 border-ink">
         <h2 id="review-title" className="text-lg font-semibold">
           Review queue
-          <span className="ml-2 text-base font-normal text-muted">
+          <span className="block pb-1 text-base font-normal text-muted sm:ml-2 sm:inline">
             {openPairs.length === 0
               ? 'Nothing to review'
               : `${plural(openPairs.length, 'pair')}, ${plural(withheld.size, 'request')} held back from totals`}
@@ -148,6 +148,8 @@ function PairReview({ pair, plan }: { pair: OpenPair; plan: Plan }) {
   }
 
   const percent = `${(pair.difference * 100).toFixed(1).replace(/\.0$/, '')}%`
+  const people =
+    pair.difference === 0 ? 'both report the same number of people' : `the people counts differ by ${percent}`
   const replaced = plan.byId.get(pair.a)
   const replacement = plan.byId.get(pair.b)
   const rows: { term: string; cell: (e: Entry) => React.ReactNode; strong?: boolean }[] = [
@@ -178,7 +180,7 @@ function PairReview({ pair, plan }: { pair: OpenPair; plan: Plan }) {
               <td className="pr-2 align-bottom text-sm text-muted">Keep which one?</td>
               {sides.map((e) => (
                 <th key={e.request.id} scope="col" className="px-1 pb-2 text-left font-normal">
-                  <label className="flex min-h-12 items-center gap-2 rounded-md border border-edge bg-white px-3 font-semibold has-checked:border-action has-checked:bg-action has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-action">
+                  <label className="flex min-h-12 items-center gap-2 rounded-md border border-edge bg-white px-2 font-semibold whitespace-nowrap sm:px-3 has-checked:border-action has-checked:bg-action has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-action">
                     <input
                       type="radio"
                       name={`keep-${pair.key}`}
@@ -215,8 +217,8 @@ function PairReview({ pair, plan }: { pair: OpenPair; plan: Plan }) {
         </h3>
         <p className="mt-1 text-[15px]">
           {pair.kind === 'match'
-            ? `Same location, and the people counts differ by ${percent}. The limit for a possible overlap is ${OVERLAP_THRESHOLD * 100}%.`
-            : `${replaced?.local.label} was set aside for a request that was itself replaced by ${replacement?.local.label}. The people counts differ by ${percent}, so decide whether these two are the same need.`}
+            ? `Same location, and ${people}. Counts within ${OVERLAP_THRESHOLD * 100}% are always checked by a person.`
+            : `${replaced?.local.label} was set aside for a request that was itself replaced by ${replacement?.local.label}. Here ${people}. Decide whether these two are the same need.`}
         </p>
         <p className="mt-2 text-[15px]">
           {plan.review.withheld.has(pair.a) && plan.review.withheld.has(pair.b)

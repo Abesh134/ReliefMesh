@@ -35,7 +35,7 @@ export function NumberField({ id, label, unit, value, onChange, error, hint, inp
             aria-describedby={described || undefined}
             className="h-12 w-full min-w-0 bg-transparent pl-3 text-right text-xl font-semibold outline-none placeholder:text-edge"
           />
-          <span className="w-16 shrink-0 pr-3 pl-2 text-sm text-muted">{unit}</span>
+          <span className="w-18 shrink-0 pr-2 pl-2 text-sm whitespace-nowrap text-muted">{unit}</span>
         </div>
       </div>
       {hint && (

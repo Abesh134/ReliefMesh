@@ -9,7 +9,7 @@ import { Button, ButtonLink } from '../ui/Button.tsx'
 import { Notice } from '../ui/Notice.tsx'
 import { useRegister } from './registerContext.ts'
 import { RegisterProvider } from './RegisterProvider.tsx'
-import { useRoute, type Route } from './router.ts'
+import { useRoute, visitNumber, type Route } from './router.ts'
 import { Shell } from './Shell.tsx'
 
 // Split out to keep the first screen light. All of these are precached for offline use.
@@ -53,7 +53,7 @@ export function App() {
 
   return (
     <Shell route={route}>
-      <ScreenBoundary key={JSON.stringify(route)}>
+      <ScreenBoundary key={`${JSON.stringify(route)} ${visitNumber()}`}>
         <RegisterProvider key={register} register={register} openRegister={openRegister}>
           <Suspense
             fallback={

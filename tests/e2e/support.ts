@@ -4,7 +4,7 @@ import { createServer } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { tmpdir } from 'node:os'
 import { extname, join, normalize } from 'node:path'
-import { expect, type Browser, type BrowserContext, type Locator, type Page } from '@playwright/test'
+import { expect, type Browser, type BrowserContext, type Page } from '@playwright/test'
 import { QRCodeSVG } from 'qrcode.react'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
@@ -180,5 +180,15 @@ export async function noSidewaysScroll(page: Page) {
   expect(extra, 'page scrolls sideways').toBeLessThanOrEqual(0)
 }
 
-export const shot = (page: Page | Locator, name: string, fullPage = true) =>
-  page.screenshot({ path: `docs/screenshots/${name}.png`, ...('goto' in page ? { fullPage } : {}) })
+/** Grows the window to the page first, so fixed bars sit at the edges as they do on a phone. */
+export async function shot(page: Page, name: string, fullPage = true) {
+  const size = page.viewportSize()!
+  if (fullPage) {
+    const height = await page.evaluate(() => document.documentElement.scrollHeight)
+    await page.setViewportSize({ width: size.width, height: Math.max(size.height, height) })
+    await page.waitForTimeout(150)
+  }
+  // Short confirmations are hidden so they do not cover the screen being recorded.
+  await page.screenshot({ path: `docs/screenshots/${name}.png`, style: '[data-flash]{display:none}' })
+  if (fullPage) await page.setViewportSize(size)
+}

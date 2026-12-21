@@ -1,5 +1,5 @@
 import { Camera, ImageUp, RotateCcw } from 'lucide-react'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useRegister } from '../../app/registerContext.ts'
 import { importRequest, type ImportResult } from '../../db/repository.ts'
 import { decodeRequest } from '../../domain/qr.ts'
@@ -215,7 +215,8 @@ interface CameraViewProps {
 function CameraView({ onText, onError, onHidden }: CameraViewProps) {
   const host = useRef<HTMLDivElement>(null)
 
-  useEffect(() => {
+  // A layout effect, because closing has to begin before the video leaves the page.
+  useLayoutEffect(() => {
     if (!host.current) return
     if (!window.isSecureContext || !navigator.mediaDevices) {
       onError('insecure')

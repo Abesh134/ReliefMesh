@@ -28,6 +28,7 @@ export function FlashRegion() {
   return (
     <div
       role="status"
+      data-flash
       className="pointer-events-none fixed inset-x-0 top-[calc(env(safe-area-inset-top)+4.25rem)] z-40 flex justify-center px-4"
     >
       {current && (

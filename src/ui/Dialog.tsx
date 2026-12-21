@@ -1,4 +1,5 @@
-import { useEffect, useId, useRef, type ReactNode } from 'react'
+import { useId, type ReactNode } from 'react'
+import { useModal } from './useModal.ts'
 
 interface Props {
   title: string
@@ -9,14 +10,8 @@ interface Props {
 
 /** The native element traps focus, closes on Escape and gives focus back when it closes. */
 export function Dialog({ title, onClose, children, actions }: Props) {
-  const ref = useRef<HTMLDialogElement>(null)
+  const ref = useModal()
   const titleId = useId()
-
-  useEffect(() => {
-    const dialog = ref.current
-    dialog?.showModal()
-    return () => dialog?.close()
-  }, [])
 
   return (
     <dialog
