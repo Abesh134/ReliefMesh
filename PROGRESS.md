@@ -3,7 +3,7 @@
 **Stopping point:** FE0 to FE8 are built and pass automated checks. Physical checks remain. Backend work
 (BE1 onwards) is not started and needs a new explicit instruction.
 
-Branch `feature/reliefmesh-frontend`, local commits only. Nothing has been pushed or deployed.
+Branch `feature/reliefmesh-frontend` is pushed. `main` holds only an empty first commit. Nothing is deployed.
 
 | Milestone | State | Where |
 |---|---|---|
@@ -26,7 +26,7 @@ Checks last run on 22 December 2026: lint, typecheck, build, 74 unit tests, 12 b
 
 ## Next actions
 
-1. Team: review the branch, then push it and open a pull request.
+1. Team: open the pull request into `main` and review it.
 2. Abesh: connect Vercel (settings in README) and share one stable address.
 3. Two people: run the physical table in `docs/QA.md`, starting with the night gate.
 4. Shihab: record the demo with `docs/DEMO.md`.
