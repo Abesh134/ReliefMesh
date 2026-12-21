@@ -1,0 +1,82 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 700;
+  src: url('@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2') format('woff2-variations');
+}
+
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-paper: #f7f8f5;
+  --color-ink: #162621;
+  --color-muted: #52645e;
+  --color-rule: #dce4de;
+  --color-edge: #7a8c85;
+  --color-action: #086353;
+  --color-action-deep: #064b3f;
+  --color-action-wash: #e8f1ee;
+  --color-review: #7d4a00;
+  --color-review-wash: #fbf2e1;
+  --color-alert: #a0291d;
+  --color-alert-wash: #fbeeeb;
+
+  --font-sans: 'IBM Plex Sans', 'Noto Sans Bengali', 'Nirmala UI', 'Kohinoor Bangla', system-ui, sans-serif;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+
+  --breakpoint-desk: 64rem;
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-block: 5rem 7rem;
+  }
+  body {
+    min-height: 100dvh;
+    font-size: 1rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  button,
+  summary,
+  label:has(input[type='radio']) {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-action);
+    outline-offset: 2px;
+  }
+  dialog::backdrop {
+    background: rgb(22 38 33 / 0.45);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
