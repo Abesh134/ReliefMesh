@@ -36,11 +36,12 @@ separately and none has been run.
 
 ## Physical phone checks: still open
 
-These need two phones and an HTTPS address. Fill in device, browser, observed result and evidence.
+These need two phones and the HTTPS address https://relief-mesh-liard.vercel.app. Fill in device, browser,
+observed result and evidence.
 
 | Status | Check | Device and browser | Observed | Evidence |
 |---|---|---|---|---|
-| BLOCKED: no deployment yet | Offline ready on the Vercel production address | | | |
+| NOT RUN | Offline ready on the Vercel production address (https://relief-mesh-liard.vercel.app) | | | |
 | NOT RUN | Save, close and reopen in airplane mode on Phone A | | | |
 | NOT RUN | **Night gate:** Phone B's live camera reads Phone A's screen, both in airplane mode | | | |
 | NOT RUN | Rescan with the live camera adds nothing | | | |

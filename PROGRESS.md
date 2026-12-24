@@ -3,11 +3,12 @@
 **Stopping point:** FE0 to FE8 are built and pass automated checks. Physical checks remain. Backend work
 (BE1 onwards) is not started and needs a new explicit instruction.
 
-Branch `feature/reliefmesh-frontend` is pushed. `main` holds only an empty first commit. Nothing is deployed.
+Branch `feature/reliefmesh-frontend` is merged into `main` (pull request #1). The app is live at
+**https://relief-mesh-liard.vercel.app**.
 
 | Milestone | State | Where |
 |---|---|---|
-| FE0 Foundation, contract | Done. Vercel preview blocked | `src/types.ts`, `vite.config.ts`, `vercel.json` |
+| FE0 Foundation, contract | Done. Deployed on Vercel | `src/types.ts`, `vite.config.ts`, `vercel.json` |
 | FE1 Storage, offline | Done | `src/db`, `src/app/serviceWorker.ts` |
 | FE2 Request form | Done | `src/domain/form.ts`, `src/features/requests` |
 | FE3 QR share | Done | `src/domain/qr.ts`, `ShareScreen.tsx` |
@@ -21,15 +22,15 @@ Checks last run on 22 December 2026: lint, typecheck, build, 74 unit tests, 12 b
 
 ## Blockers
 
-- **Vercel preview:** needs Abesh's project and permission.
-- **Physical handoff:** needs that HTTPS address and two phones.
+- **Physical handoff:** needs two phones. The HTTPS address is now available:
+  https://relief-mesh-liard.vercel.app
 
 ## Next actions
 
-1. Team: open the pull request into `main` and review it.
-2. Abesh: connect Vercel (settings in README) and share one stable address.
-3. Two people: run the physical table in `docs/QA.md`, starting with the night gate.
-4. Shihab: record the demo with `docs/DEMO.md`.
+1. Two people: run the physical table in `docs/QA.md` on https://relief-mesh-liard.vercel.app, starting
+   with the night gate.
+2. Shihab: record the demo on two phones with `docs/DEMO.md`. A browser-recorded demo video for Devpost
+   is in `docs/devpost/demo`; it stands in until the phone recording exists.
 
 ## Choices the brief left open
 
